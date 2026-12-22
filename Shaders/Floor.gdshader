@@ -11,6 +11,8 @@ uniform float grass_Noise_Scale : hint_range(0.02, .3, 0.02);
 uniform vec3 lightGrass : source_color;
 uniform vec3 darkGrass : source_color;
 
+uniform vec3 groundColor : source_color;
+
 varying vec3 world_pos;
 void vertex() {
 	// Called for every vertex the material is visible on.
@@ -27,8 +29,8 @@ void fragment() {
 	vec3 grassColor = mix(lightGrass, darkGrass , groundColorN.r);
 	
 	vec4 fin = vec4(0);
-	fin += vec4(grassColor,0) * splat.r;
-	fin += rock * splat.b;
+	fin += vec4(groundColor,0) * 1.0;
+	//fin += rock * splat.b;
 	
 	ALBEDO = fin.rgb;
 	//ALBEDO = grassColor.rgb;

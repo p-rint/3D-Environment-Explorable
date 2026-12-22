@@ -22,8 +22,14 @@ void vertex() {
 	world_pos = (MODEL_MATRIX * vec4(VERTEX, 1.0)).xyz;
 	windNoise = texture(wind_Noise, (world_pos.xz * wind_Noise_Scale) + TIME * wind_Speed);
 	
-	VERTEX.xz += (1.0 - UV.y) * (wind_Speed * windNoise.r);
-
+	mat4 invModel = inverse(MODEL_MATRIX);
+	vec2 localDir = (invModel * vec4(wind_Speed.x, 0, wind_Speed.y, 0)).xz;
+	//
+	//VERTEX.z += (pow(1.0 - UV.y, 2.0) * .3);
+	
+	vec2 bendAmt = (wind_Speed * windNoise.r); 
+	VERTEX.xz += (1.0 - UV.y) * (localDir * bendAmt);
+	NORMAL = vec3(0,1,0);
 	
 }
 
@@ -44,7 +50,10 @@ void fragment() {
 	
 	
 	ALBEDO = fin.rgb;
-	NORMAL = mix(NORMAL,vec3(0,1,0), 1.0-UV.y);
+	ROUGHNESS = 1.0;
+	METALLIC = 0.0;
+	//NORMAL = mix(NORMAL,vec3(0,1,0), 1.0-UV.y);
+	
 	//ALBEDO = grassColor.rgb;
 }
 

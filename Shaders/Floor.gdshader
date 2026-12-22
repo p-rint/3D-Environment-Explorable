@@ -1,4 +1,5 @@
 shader_type spatial;
+//render_mode unshaded;
 
 uniform sampler2D splatmap : source_color;
 uniform sampler2D grassTexture : source_color;
@@ -7,8 +8,8 @@ uniform sampler2D rockTexture : source_color;
 uniform sampler2D grass_Noise : source_color;
 uniform float grass_Noise_Scale : hint_range(0.02, .3, 0.02);
 
-uniform vec3 grass1 : source_color;
-uniform vec3 grass2 : source_color;
+uniform vec3 lightGrass : source_color;
+uniform vec3 darkGrass : source_color;
 
 varying vec3 world_pos;
 void vertex() {
@@ -22,8 +23,8 @@ void fragment() {
 	vec4 grass = texture(grassTexture, UV * 10.0);
 	vec4 rock = texture(rockTexture, -UV * 3.0);
 	
-	vec4 colorNoise = texture(grass_Noise, world_pos.xz * grass_Noise_Scale);
-	vec3 grassColor = mix(grass1, grass2 ,0);
+	vec4 groundColorN = texture(grass_Noise, world_pos.xz * grass_Noise_Scale);
+	vec3 grassColor = mix(lightGrass, darkGrass , groundColorN.r);
 	
 	vec4 fin = vec4(0);
 	fin += vec4(grassColor,0) * splat.r;

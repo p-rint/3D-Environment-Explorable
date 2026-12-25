@@ -166,7 +166,6 @@ horizontal_alignment = 1
 autowrap_mode = 3
 
 [node name="Sidebar" type="PanelContainer" parent="UI"]
-visible = false
 anchors_preset = 9
 anchor_bottom = 1.0
 offset_right = 225.0
@@ -192,7 +191,9 @@ theme_override_font_sizes/font_size = 30
 text = "Grass"
 
 [node name="Camera3D" type="Camera3D" parent="."]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 10.392897, 39.624084)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.6158948, 4.571232)
 
 [connection signal="button_up" from="UI/SlideButtons/Left" to="UI" method="pressedL"]
 [connection signal="button_up" from="UI/SlideButtons/Right" to="UI" method="pressedR"]
+[connection signal="button_up" from="UI/Sidebar/VBoxContainer/Terrain" to="UI/SlideButtons" method="_on_terrain_button_up"]
+[connection signal="button_up" from="UI/Sidebar/VBoxContainer/Grass" to="UI/SlideButtons" method="_on_grass_button_up"]

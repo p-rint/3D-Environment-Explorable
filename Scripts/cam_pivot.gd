@@ -29,8 +29,8 @@ func _input(event: InputEvent) -> void:
 		rotation.y = wrapf(rotation.y, -PI, PI)
 		rotation.x = clampf(rotation.x,-PI/2,PI/2)
 	
-	if event is InputEventMouseButton and event.pressed:
-		Input.set_mouse_mode(Input.MOUSE_MODE_CAPTURED)
+	#if event is InputEventMouseButton and event.pressed:
+		#Input.set_mouse_mode(Input.MOUSE_MODE_CAPTURED)
 		
 	
 	if event.is_action_pressed("Tab"):

@@ -1,0 +1,25 @@
+[gd_scene load_steps=5 format=3 uid="uid://phd1x4bgpiix"]
+
+[ext_resource type="Script" uid="uid://hqpaqufdldw0" path="res://Scripts/player.gd" id="1_cvnsp"]
+[ext_resource type="Script" uid="uid://dpxl4slpe4tci" path="res://Scripts/cam_pivot.gd" id="2_6t5aa"]
+
+[sub_resource type="CapsuleMesh" id="CapsuleMesh_8gbba"]
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_jjvhh"]
+
+[node name="Player" type="CharacterBody3D"]
+script = ExtResource("1_cvnsp")
+
+[node name="Character" type="Node3D" parent="."]
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Character"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -5.451305, 0)
+mesh = SubResource("CapsuleMesh_8gbba")
+
+[node name="CamPivot" type="Node3D" parent="."]
+script = ExtResource("2_6t5aa")
+
+[node name="Camera3D" type="Camera3D" parent="CamPivot"]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+shape = SubResource("CapsuleShape3D_jjvhh")
